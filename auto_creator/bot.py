@@ -403,15 +403,14 @@ async def message_input_handler(client: Client, message: Message):
             wiz["step"] = "description"
             await message.reply_text(
                 "**Step 3:** Send the **Description**.\n\n"
-                "💡 *Type `/default` or `/skip` to automatically use the default MOD DOWNLOAD LINKS promo text!*"
+                "💡 *Type `/skip` to leave the description blank.*"
             )
             return
 
         elif step == "description":
             txt = message.text.strip()
-            from auto_creator.config import DEFAULT_PROMO_TEXT
             if txt in ("/skip", "/default", ""):
-                data["description"] = DEFAULT_PROMO_TEXT
+                data["description"] = ""
             else:
                 data["description"] = txt
             
