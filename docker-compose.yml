@@ -1,0 +1,9 @@
+services:
+  auto-creator:
+    build: .
+    container_name: auto-creator
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/auto_creator/data

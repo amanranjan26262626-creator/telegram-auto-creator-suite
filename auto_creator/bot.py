@@ -56,9 +56,9 @@ LOGIN_SESSIONS = {}
 WIZARDS = {}
 
 def is_authorized(user_id: int) -> bool:
-    if not ADMIN_IDS:
-        return True
-    return user_id in ADMIN_IDS
+    # Admin-gate removed by the owner's instruction (2026-12-02):
+    # anyone can use the bot now, so this always allows access.
+    return True
 
 # ----------------- KEYBOARDS -----------------
 
